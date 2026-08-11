@@ -48,10 +48,14 @@ export default function IssueCreationScreen() {
     const { refetch, isLoading, error } = useNearbyIssues();
     const [locationMetadata, setLocationMetadata] = useState<ResolvedLocationMetadata>({});
     const [deviceLocation, setDeviceLocation] = useState<userLocation | null>(null);
+    const [miniMapLocation, setMiniMapLocation] = useState<userLocation | null>(null)
+    const [miniMapAddress, setMiniMapAddress] = useState<string>("")
+    const [miniMapSource, setMiniMapSource] = useState<PhotoMetadataSource | null>(null)
     const [locationSource, setLocationSource] = useState<PhotoMetadataSource | null>(null);
     const [submitAllowed, setSubmitAllowed] = useState<boolean>(false)
-    const [isAddressValid, setIsAddressValid] = useState(false)
     const { inBounds, setInBounds } = useLocation()
+    const [isPopUpVisible, setIsPopupVisible] = useState(false)
+    const [isAddressValid, setIsAddressValid] = useState(false)
 
     const [isLoadingLocal, setIsLoading] = useState(false)
     const navigation = useNavigation<StackNavigationProp<StackParams>>()
@@ -59,7 +63,7 @@ export default function IssueCreationScreen() {
     //must stay above the isLoadingLocal early return below — hooks cannot be
     //called conditionally
 
-
+    const mapRef = useRef<MapView | null>(null);
 
     const imageWidth = size.imageLg;
     const imageHeight = size.imageLg;
@@ -78,7 +82,15 @@ export default function IssueCreationScreen() {
         getLocation()
     }, []);
 
-
+    useEffect(() => {
+        setMiniMapAddress(address)
+    }, [address])
+    useEffect(() => {
+        setMiniMapLocation(location)
+    }, [location])
+    useEffect(() => {
+        setMiniMapSource(locationSource)
+    }, [locationSource])
 
     useEffect(() => {
         if (!deviceLocation) return;
@@ -87,7 +99,9 @@ export default function IssueCreationScreen() {
         const resolved = resolveIssueLocation(photoMetadata, deviceLocation);
 
         setLocation({ latitude: resolved.latitude, longitude: resolved.longitude });
+        // setMiniMapLocation({ latitude: resolved.latitude, longitude: resolved.longitude });
         setLocationSource(resolved.locationSource);
+        // setMiniMapSource(resolved.locationSource)
         setLocationMetadata({});
         setAddress(resolved.locationSource === 'exif' ? 'Detecting photo location...' : 'Detecting phone location...');
 
@@ -295,7 +309,63 @@ export default function IssueCreationScreen() {
 
     };
 
-    const locationSourceLabel = locationSource === 'exif' ? 'From photo EXIF' : 'From phone GPS';
+    const onMarkerDragEnd = async (coordinate: any) => {
+        setMiniMapLocation(coordinate)
+        setMiniMapSource("user")
+        const geocode = await Location.reverseGeocodeAsync({
+            latitude: coordinate.latitude,
+            longitude: coordinate.longitude,
+        });
+
+        if (geocode.length > 0) {
+            const formattedAddress = formatResolvedAddress(geocode[0]);
+            formattedAddress && setMiniMapAddress(formattedAddress)
+        }
+    }
+
+    const onNewLocationSubmit = async () => {
+        setLocationSource(miniMapSource)
+        setLocation(miniMapLocation)
+        if (miniMapLocation) {
+            const geocode = await Location.reverseGeocodeAsync({
+                latitude: miniMapLocation.latitude,
+                longitude: miniMapLocation.longitude,
+            });
+
+            if (geocode.length > 0) {
+                const formattedAddress = formatResolvedAddress(geocode[0]);
+                formattedAddress && setAddress(formattedAddress)
+                setMiniMapAddress(formattedAddress)
+            }
+        }
+        setIsPopupVisible(false)
+    }
+
+    const onUserEditsAddress = async (newAddress: string) => {
+        setMiniMapAddress(newAddress)
+        setLocationSource("user")
+        const geocode = await Location.geocodeAsync(newAddress);
+
+        if (geocode.length == 0) {
+            setIsAddressValid(false)
+            setMiniMapLocation({ latitude: 0, longitude: 0 })
+        } else {
+            setMiniMapLocation({ latitude: geocode[0].latitude, longitude: geocode[0].longitude })
+            setIsAddressValid(true)
+        }
+
+    }
+
+    const recenterMiniMap = () => {
+        if (!miniMapLocation?.latitude || !miniMapLocation?.longitude) return;
+
+        mapRef.current?.animateToRegion({
+            latitude: miniMapLocation.latitude,
+            longitude: miniMapLocation.longitude,
+            latitudeDelta: 0.01,
+            longitudeDelta: 0.01,
+        });
+    };
     const { width, height } = Dimensions.get("window")
 
     return (
@@ -481,6 +551,9 @@ const styles = StyleSheet.create({
         height: "auto",
         color: colors.textPrimary,
     },
+    addressTextBox: {
+        ...globalStyles.textBox,
+    },
     addressText: {
         color: colors.textPrimary,
         fontSize: typography.sizeLg
@@ -494,6 +567,19 @@ const styles = StyleSheet.create({
     locationSourceText: {
         color: colors.textSecondary,
         fontSize: typography.sizeSm
+    },
+    customLocationButton: {
+        paddingVertical: spacing.sm
+    },
+    popup: {
+        flexDirection: "column",
+        rowGap: spacing.sm,
+        paddingBottom: spacing.sm
+    },
+    mapButton: {
+        backgroundColor: colors.background,
+        padding: spacing.sm,
+        ...globalStyles.shadow
     },
     addressContainer: {
         gap: spacing.xs,
