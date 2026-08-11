@@ -2,7 +2,7 @@
 
 import { FlatList, Modal, TouchableOpacity, View, StyleSheet } from "react-native";
 import WrapperButton from "./WrapperButton";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Checkbox from "expo-checkbox";
 import { palette, typography, colors, borderRadius, spacing, globalStyles } from "../styles";
 import Button from "./Button";

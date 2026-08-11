@@ -48,6 +48,9 @@ export default function IssueCreationScreen() {
     const { refetch, isLoading, error } = useNearbyIssues();
     const [locationMetadata, setLocationMetadata] = useState<ResolvedLocationMetadata>({});
     const [deviceLocation, setDeviceLocation] = useState<userLocation | null>(null);
+    const [miniMapLocation, setMiniMapLocation] = useState<userLocation | null>(null)
+    const [miniMapAddress, setMiniMapAddress] = useState<string>("")
+    const [miniMapSource, setMiniMapSource] = useState<PhotoMetadataSource | null>(null)
     const [locationSource, setLocationSource] = useState<PhotoMetadataSource | null>(null);
     const [submitAllowed, setSubmitAllowed] = useState<boolean>(false)
     const { inBounds, setInBounds } = useLocation()
@@ -59,7 +62,7 @@ export default function IssueCreationScreen() {
     //must stay above the isLoadingLocal early return below — hooks cannot be
     //called conditionally
 
-
+    const mapRef = useRef<MapView | null>(null);
 
     const imageWidth = size.imageLg;
     const imageHeight = size.imageLg;
@@ -78,7 +81,15 @@ export default function IssueCreationScreen() {
         getLocation()
     }, []);
 
-
+    useEffect(() => {
+        setMiniMapAddress(address)
+    }, [address])
+    useEffect(() => {
+        setMiniMapLocation(location)
+    }, [location])
+    useEffect(() => {
+        setMiniMapSource(locationSource)
+    }, [locationSource])
 
     useEffect(() => {
         if (!deviceLocation) return;
@@ -539,6 +550,9 @@ const styles = StyleSheet.create({
         height: "auto",
         color: colors.textPrimary,
     },
+    addressTextBox: {
+        ...globalStyles.textBox,
+    },
     addressText: {
         color: colors.textPrimary,
         fontSize: typography.sizeLg
@@ -552,6 +566,19 @@ const styles = StyleSheet.create({
     locationSourceText: {
         color: colors.textSecondary,
         fontSize: typography.sizeSm
+    },
+    customLocationButton: {
+        paddingVertical: spacing.sm
+    },
+    popup: {
+        flexDirection: "column",
+        rowGap: spacing.sm,
+        paddingBottom: spacing.sm
+    },
+    mapButton: {
+        backgroundColor: colors.background,
+        padding: spacing.sm,
+        ...globalStyles.shadow
     },
     addressContainer: {
         gap: spacing.xs,
