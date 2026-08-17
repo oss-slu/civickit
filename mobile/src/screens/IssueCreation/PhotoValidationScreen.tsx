@@ -12,6 +12,7 @@ import { FormStartedContext as CreationFormStartedContext, ImagesContext as Crea
 import { CurrentIssueContext, FormStartedContext as UpdateFormStartedContext, ImagesContext as UpdateImagesContext, PhotoMetadataContext as UpdatePhotoMetadataCotnext } from '../../contexts/UpdateFormContexts';
 import React from 'react';
 import { useNearbyIssues } from '../../contexts/NearbyIssuesContext';
+import { Issue } from '@civickit/shared';
 import { FormSource } from '../../types/FormSource';
 
 type Props = {

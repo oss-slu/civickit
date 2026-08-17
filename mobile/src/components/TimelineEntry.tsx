@@ -39,7 +39,7 @@ export default function TimelineEntry({ timelineEntry, issueCategory = "OTHER", 
                         />
                     </View>
                     :
-                    <Image source={{ uri: timelineEntry.photos[0].url }}
+                    <Image source={{ uri: timelineEntry.images[0].link }}
                         style={{ ...styles.dot, borderColor: statusColors[timelineEntry.status].background }} />
                 }
 
