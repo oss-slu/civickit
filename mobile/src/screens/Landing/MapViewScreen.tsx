@@ -45,6 +45,7 @@ export default function MapViewScreen({ ref, issues, refetch, visibleOrgs }: any
     const posAnim = useAnimatedValue(0);
     const [paddingBottom, setPaddingBottom] = useState("110%")
     const { setInBounds } = useLocation()
+    const { role, organization } = useAuth()
     const [visiblePolygons, setVisiblePolygons] = useState<any[]>([])
     //initial value matches the initialRegion delta (0.05) with the same
     //zoom factor used in onRegionChange, so the first render clusters the
@@ -238,6 +239,10 @@ export default function MapViewScreen({ ref, issues, refetch, visibleOrgs }: any
     //wrap the hole once too — an inline [stlPoints] literal is a new array on
     //every render, which rebuilds the native path and can drop the overlay
     const boundaryHoles = useMemo(() => [stlPoints], [stlPoints])
+
+    if (role == 'ORG_ADMIN' || role == 'ORG_MEMBER') {
+        console.log(organization.geofence.rows[0].st_asgeojson.coordinates[0])
+    }
 
     return (
         <View style={{ flex: 1 }}>
