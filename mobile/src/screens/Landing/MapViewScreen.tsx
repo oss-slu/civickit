@@ -240,10 +240,6 @@ export default function MapViewScreen({ ref, issues, refetch, visibleOrgs }: any
     //every render, which rebuilds the native path and can drop the overlay
     const boundaryHoles = useMemo(() => [stlPoints], [stlPoints])
 
-    if (role == 'ORG_ADMIN' || role == 'ORG_MEMBER') {
-        console.log(organization.geofence.rows[0].st_asgeojson.coordinates[0])
-    }
-
     return (
         <View style={{ flex: 1 }}>
             <MapView
@@ -268,12 +264,21 @@ export default function MapViewScreen({ ref, issues, refetch, visibleOrgs }: any
                 {markerList}
                 {visiblePolygons}
                 <Polygon
-                    key="stl-outline"
+                    key="org-geofence"
                     coordinates={stlPoints}
                     strokeColor={'black'}
                     strokeWidth={1}
                     fillColor='rgba(0,0,0,0)'
                 />
+                {(role == 'ORG_ADMIN' || role == 'ORG_MEMBER') && geofence &&
+                    <Polygon
+                        key="org-geodence"
+                        coordinates={geofence}
+                        strokeColor={'black'}
+                        strokeWidth={1}
+                        fillColor='rgba(0,0,0,0)'
+                    />
+                }
                 <Polygon
                     key="stl-shading"
                     coordinates={worldPoints}

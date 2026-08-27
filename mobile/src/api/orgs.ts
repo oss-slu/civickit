@@ -31,25 +31,9 @@ export function getOrgByUserId(
 }
 
 export function getAllActiveOrgs(
-    shortened = false
+    options: { limit?: number; signal?: AbortSignal } = {},
 ): Promise<Org[]> {
-
-    if (shortened) {
-        return apiFetch(`/organizations/active/short`, {
-            method: 'GET',
-            auth: true
-        });
-    }
     return apiFetch(`/organizations/active`, {
-        method: 'GET',
-        auth: true
-    });
-}
-
-export function getGeofence(
-    orgId: string,
-): Promise<Org> {
-    return apiFetch(`/organizations/${encodeURIComponent(orgId)}/geofence`, {
         method: 'GET',
         auth: true
     });

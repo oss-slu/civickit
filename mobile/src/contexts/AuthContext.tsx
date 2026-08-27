@@ -4,7 +4,6 @@ import { getToken, saveToken, deleteToken } from '../services/tokenStorage';
 import { User } from '@civickit/shared';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { authApi, queryKeys, setUnauthorizedHandler, orgsApi } from '../api';
-import { LatLng } from 'leaflet';
 
 type Role = "REPORTER" | "ORG_MEMBER" | "ORG_ADMIN" | "ADMIN"
 interface AuthContextType {
@@ -57,6 +56,12 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
                 setOrganization(org)
                 setGeofence(org.geofence.rows[0].st_asgeojson.coordinates[0][0].map((point: any) => ({ latitude: point[1], longitude: point[0] })))
             }
+        }
+
+        const getOrgByUserId = async (userId: any) => {
+            const org = await orgsApi.getOrgByUserId(userId)
+            setOrganization(org)
+            setGeofence(org.geofence.rows[0].st_asgeojson.coordinates[0][0].map((point: any) => ({ latitude: point[1], longitude: point[0] })))
         }
 
         if (user != null) {
