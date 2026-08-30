@@ -45,7 +45,7 @@ export default function MapViewScreen({ ref, issues, refetch, visibleOrgs }: any
     const posAnim = useAnimatedValue(0);
     const [paddingBottom, setPaddingBottom] = useState("110%")
     const { setInBounds } = useLocation()
-    const { role, organization } = useAuth()
+    const { role, organization, geofence } = useAuth()
     const [visiblePolygons, setVisiblePolygons] = useState<any[]>([])
     //initial value matches the initialRegion delta (0.05) with the same
     //zoom factor used in onRegionChange, so the first render clusters the
@@ -264,21 +264,12 @@ export default function MapViewScreen({ ref, issues, refetch, visibleOrgs }: any
                 {markerList}
                 {visiblePolygons}
                 <Polygon
-                    key="org-geofence"
+                    key="stl-outline"
                     coordinates={stlPoints}
                     strokeColor={'black'}
                     strokeWidth={1}
                     fillColor='rgba(0,0,0,0)'
                 />
-                {(role == 'ORG_ADMIN' || role == 'ORG_MEMBER') && geofence &&
-                    <Polygon
-                        key="org-geodence"
-                        coordinates={geofence}
-                        strokeColor={'black'}
-                        strokeWidth={1}
-                        fillColor='rgba(0,0,0,0)'
-                    />
-                }
                 <Polygon
                     key="stl-shading"
                     coordinates={worldPoints}
