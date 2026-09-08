@@ -53,8 +53,6 @@ export default function LandingScreen() {
     const [visibleOrgs, setVisibleOrgs] = useState<any[]>([])
     const showUnclaimedIssues = "Unclaimed Issues"
     const [unclaimedChecked, setUnclaimedChecked] = useState([showUnclaimedIssues])
-    const filterbyBoundary = "Only show issues within selected boundaries"
-    const [filterByBoundaryChecked, setfilterByBoundaryChecked] = useState([filterbyBoundary])
     const [visibleClaimers, setVisibleClaimers] = useState<any[]>([])
 
     //get list of organizations and get their geofence's
