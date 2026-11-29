@@ -51,18 +51,17 @@ export default function IssueCreationScreen() {
     const [locationSource, setLocationSource] = useState<PhotoMetadataSource | null>(null);
     const [submitAllowed, setSubmitAllowed] = useState<boolean>(false)
     const { inBounds, setInBounds } = useLocation()
-    const [isPopUpVisible, setIsPopupVisible] = useState(false)
     const [isAddressValid, setIsAddressValid] = useState(false)
-    const { inBounds, setInBounds } = useLocation()
     const { stlPoints } = usePoints()
     const [isPopUpVisible, setIsPopupVisible] = useState(false)
 
     const [isLoadingLocal, setIsLoading] = useState(false)
     const navigation = useNavigation<StackNavigationProp<StackParams>>()
     const { authToken } = useAuth();
+
+
     //must stay above the isLoadingLocal early return below — hooks cannot be
     //called conditionally
-
     const imageWidth = size.imageLg;
     const imageHeight = size.imageLg;
 
@@ -97,13 +96,6 @@ export default function IssueCreationScreen() {
         setLocationMetadata({});
         setAddress(resolved.locationSource === 'exif' ? 'Detecting photo location...' : 'Detecting phone location...');
 
-        const coords = cityBounds.features[0].geometry.coordinates[0][1].map((point) => {
-            return {
-                latitude: point[1],
-                longitude: point[0]
-            };
-        })
-        setInBounds(isPointInPolygon({ latitude: resolved.latitude, longitude: resolved.longitude }, coords));
 
         (async () => {
             const geocode = await Location.reverseGeocodeAsync({
@@ -260,10 +252,8 @@ export default function IssueCreationScreen() {
                 district: locationMetadata.district,
                 subregion: locationMetadata.subregion,
                 name: locationMetadata.name,
-                locationSource: locationSource == 'user' ? 'user' : resolvedPhotoMetadata.locationSource,
-                photoTakenAt: resolvedPhotoMetadata.photoTakenAt,
-                photoTakenAtSource: resolvedPhotoMetadata.photoTakenAtSource,
-                images: imageUrls
+                locationSource: resolvedLocation.locationSource,
+                photos
             };
 
             const backendStartTime = Date.now();
