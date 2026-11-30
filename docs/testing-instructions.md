@@ -141,9 +141,6 @@ API.
 | `POST /api/issues/$ISSUE/update` | `201` (any issue) |
 | `POST /api/issues/$ISSUE/claim` or `/release` | `403` (no org) |
 
-**Known issue in the app:** the Queue tab shows for admins but expects an org,
-so opening it as `admin@` crashes. Use the API for admin checks until that is
-fixed.
 
 ## 7. Automated checks
 
