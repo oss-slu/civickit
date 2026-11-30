@@ -135,7 +135,7 @@ function MainTabNavigator() {
                 headerShown: false
               }} />
 
-            {role != "REPORTER" && <Tab.Screen name="Queue Nav" component={QueueNav}
+            {(role === 'ORG_ADMIN' || role === 'ORG_MEMBER') && <Tab.Screen name="Queue Nav" component={QueueNav}
               options={{
                 tabBarIcon: ({ color, focused }) => (
                   <View style={{
