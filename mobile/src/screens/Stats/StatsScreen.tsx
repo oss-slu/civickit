@@ -388,10 +388,11 @@ const styles = StyleSheet.create({
         color: colors.textPrimary
     },
     modalButton: {
-        backgroundColor: colors.background,
-        color: colors.textSecondary,
-        borderWidth: 4,
-        paddingVertical: spacing.xs,
+        backgroundColor: colors.backgroundSecondary,
+        color: colors.textPrimary,
+        borderRadius: borderRadius.lg,
+        paddingVertical: spacing.sm,
+        paddingHorizontal: spacing.md,
         borderColor: colors.backgroundSecondary
     }
 })
