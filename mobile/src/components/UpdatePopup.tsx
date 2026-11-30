@@ -22,6 +22,7 @@ import { dbFormatted, formatted } from "../utils/dbValues";
 import LoadingScreen from "../screens/Misc/LoadingScreen";
 import { LoopingLogoGifColor } from "./Logos";
 import { CreatePhotoDTO, Issue, resolvePhotoTakenAt } from "@civickit/shared";
+import { handlePhotoUpload } from "../services/handlePhotoService";
 
 export default function UpdatePopup({ issue, setIssue }: any) {
 
@@ -99,31 +100,7 @@ export default function UpdatePopup({ issue, setIssue }: any) {
 
             setIsLoading(true);
 
-            // Step 1: Upload images to Cloudinary
-            let photos: CreatePhotoDTO[] = [];
-            if (images.length > 0) {
-                try {
-                    const imageUploadStartTime = Date.now();
-                    showMessage({
-                        message: "Uploading images...",
-                        backgroundColor: palette.ckGreen,
-                        color: colors.textContrast
-                    });
-
-                    photos = await uploadPhotos(
-                        images.map((uri, index) => ({
-                            uri,
-                            ...resolvePhotoTakenAt(photoMetadata[index] ?? {}, fallbackTakenAt),
-                        })),
-                    );
-
-                    performanceLog.times.imageUploadMs = Date.now() - imageUploadStartTime;
-                } catch (uploadError) {
-                    setIsLoading(false);
-                    navigation.push('Error', { errorMessage: 'Image upload to Cloudinary failed' });
-                    throw uploadError;
-                }
-            }
+            let photos: CreatePhotoDTO[] | undefined = await handlePhotoUpload(images, photoMetadata, navigation, performanceLog, fallbackTakenAt, setIsLoading)
             const requestBody = {
                 message: submitMessage,
                 status: status ?? issue.status,
