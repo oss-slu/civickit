@@ -10,7 +10,7 @@ import { userLocation } from "../types/userLocation";
 import { PhotoMetadataSource } from "@civickit/shared";
 import { formatResolvedAddress } from "../hooks/useResolvedAddress";
 import * as Location from 'expo-location';
-import MapView, { MapMarker, Marker, Polygon, PROVIDER_GOOGLE } from "react-native-maps";
+import MapView, { MapMarker, Marker, Polygon, PROVIDER_DEFAULT } from "react-native-maps";
 import { AddressContext, UserLocationContext } from "../contexts/FormContexts";
 import { isPointInPolygon } from "geolib";
 import { usePoints } from "../contexts/PointsContext";
