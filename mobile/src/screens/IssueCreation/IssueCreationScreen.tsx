@@ -20,7 +20,7 @@ import Button from '../../components/Button';
 import WrapperButton from '../../components/WrapperButton';
 import SelectedImage from '../../components/SelectedImage';
 import ModalDropdown from '../../components/ModalDropdown';
-import { NetworkError, imagesApi, issuesApi } from '../../api';
+import { NetworkError, issuesApi } from '../../api';
 import { ImagesContext, PhotoMetadataContext, UserLocationContext, AddressContext, TitleContext, CategoryContext, DescriptionContext, FormStartedContext } from '../../contexts/CreationFormContexts';
 import { userLocation } from '../../types/userLocation';
 import { CreatePhotoDTO, PhotoMetadataSource } from '@civickit/shared';

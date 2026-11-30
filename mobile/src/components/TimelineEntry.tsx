@@ -21,6 +21,7 @@ export default function TimelineEntry({ timelineEntry, issueCategory = "OTHER", 
         pictures = timelineEntry.photos.map((photo: any, index: number) =>
             <Image source={{ uri: photo.url }} key={index} style={styles.picture} />)
     }
+
     return (
         <View style={styles.container}>
 
@@ -35,11 +36,11 @@ export default function TimelineEntry({ timelineEntry, issueCategory = "OTHER", 
                             category={issueCategory}
                             color={statusColors[timelineEntry.status].text}
                             size={typography.sizeXxl}
-                            style={{ borderWidth: 0, height: "100%", alignSelf: "center", paddingLeft: 4, paddingTop: 7 }}
+                            style={{ borderWidth: 0, height: "100%", alignSelf: "center", paddingLeft: 2, paddingTop: 7 }}
                         />
                     </View>
                     :
-                    <Image source={{ uri: timelineEntry.images[0].link }}
+                    <Image source={{ uri: timelineEntry.photos[0].url }}
                         style={{ ...styles.dot, borderColor: statusColors[timelineEntry.status].background }} />
                 }
 
