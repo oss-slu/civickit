@@ -46,11 +46,14 @@ export default function UpdatePopup({ issue, setIssue }: any) {
             let localStatus = status
             if (currentIssue == null || (currentIssue as unknown as Issue).id != issue.id) {
                 clearUpdateForm()
-                localStatus = null
+                setCurrentIssue(issue)
+                setStatus(issue.status)
+            } else {
+                setCurrentIssue(issue)
+                setStatus(status ?? issue.status)
+                setFormStarted(true)
             }
-            setCurrentIssue(issue)
-            setStatus(localStatus ?? issue.status)
-            setFormStarted(true)
+
         } else {
             setFormStarted(false)
         }

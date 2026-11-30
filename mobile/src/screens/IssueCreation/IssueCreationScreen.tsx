@@ -206,6 +206,8 @@ export default function IssueCreationScreen() {
                     );
 
                     performanceLog.times.imageUploadMs = Date.now() - imageUploadStartTime;
+
+
                 } catch (uploadError) {
                     setIsLoading(false);
                     navigation.push('Error', { errorMessage: 'Image upload to Cloudinary failed' });

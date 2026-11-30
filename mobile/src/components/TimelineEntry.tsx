@@ -144,7 +144,7 @@ const styles = StyleSheet.create({
     },
     leftContainter: {
         flexDirection: "column",
-        alignItems: "center"
+        alignItems: "center",
     },
     dot: {
         height: size.xxl,
@@ -185,6 +185,6 @@ const styles = StyleSheet.create({
     picture: {
         width: size.x4l,
         height: size.x4l,
-        borderRadius: borderRadius.lg
+        borderRadius: borderRadius.lg,
     }
 })

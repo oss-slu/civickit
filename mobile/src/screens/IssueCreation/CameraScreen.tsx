@@ -20,7 +20,6 @@ import { extractPhotoMetadataFromExif } from '@civickit/shared';
 import { MAX_PHOTOS } from '../../constants/photos';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useLocation } from '../../contexts/LocationContext';
-import { Issue } from '@civickit/shared';
 import { FormSource } from '../../types/FormSource';
 
 type Props = StaticScreenProps<{
