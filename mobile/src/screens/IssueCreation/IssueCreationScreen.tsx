@@ -78,10 +78,7 @@ export default function IssueCreationScreen() {
     }
 
     useEffect(() => {
-        const callLocation = async () => {
-            await getLocation()
-        }
-        callLocation()
+        getLocation().catch((err) => { console.error(error) })
 
     }, []);
 
