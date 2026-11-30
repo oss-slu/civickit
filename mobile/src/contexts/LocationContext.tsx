@@ -56,7 +56,7 @@ export const LocationProvider = ({ children }: any) => {
             return
         }
         checkIfLocationEnabled();
-        getCurrentLocation().catch((err) => handleLocationError(err)).then(() => setIsLoading(false))
+        getCurrentLocation().then(() => setIsLoading(false)).catch(handleLocationError)
     }, [])
 
     const refetch = () => {
