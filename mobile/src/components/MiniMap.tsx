@@ -1,5 +1,5 @@
 // mobile/src/components/MiniMap.tsx
-import MapView, { LatLng, Marker, Polygon, PROVIDER_GOOGLE } from "react-native-maps";
+import MapView, { LatLng, Marker, Polygon, PROVIDER_DEFAULT, PROVIDER_GOOGLE } from "react-native-maps";
 import Pin from "./Pin";
 import { StyleSheet, View } from "react-native"
 import { borderRadius } from "../styles";
@@ -45,7 +45,7 @@ export default function MiniMap({ issue, style, draggable = null, onMarkerDragEn
     return (
         <MapView
             style={{ ...styles.map, ...style }}
-            provider={PROVIDER_GOOGLE}
+            provider={PROVIDER_DEFAULT}
             initialRegion={{
                 latitude: issue.latitude,
                 longitude: issue.longitude,

@@ -50,6 +50,7 @@ export default function IssueCreationScreen() {
     const [deviceLocation, setDeviceLocation] = useState<userLocation | null>(null);
     const [locationSource, setLocationSource] = useState<PhotoMetadataSource | null>(null);
     const [submitAllowed, setSubmitAllowed] = useState<boolean>(false)
+    const [isAddressValid, setIsAddressValid] = useState(false)
     const { inBounds, setInBounds } = useLocation()
     const [isAddressValid, setIsAddressValid] = useState(false)
     const { stlPoints } = usePoints()
@@ -81,7 +82,7 @@ export default function IssueCreationScreen() {
         const callLocation = async () => {
             await getLocation()
         }
-        callLocation
+        callLocation()
 
     }, []);
 
