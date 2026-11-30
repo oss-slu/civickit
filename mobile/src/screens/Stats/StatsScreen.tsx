@@ -133,10 +133,10 @@ export default function StatsScreen() {
             const newStatusNumbers: record = {}
             const newCategoryNumbers: record = {}
 
-            IssueStatusArray.map((status) =>
+            IssueStatusArray.forEach((status) =>
                 newStatusNumbers[dbFormatted(status)] = 0
             )
-            IssueCategoryArray.map((status) => newCategoryNumbers[dbFormatted(status)] = 0)
+            IssueCategoryArray.forEach((status) => newCategoryNumbers[dbFormatted(status)] = 0)
 
 
             filteredData.map((issue: Issue) => {
