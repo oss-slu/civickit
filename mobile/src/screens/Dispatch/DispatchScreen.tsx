@@ -188,7 +188,7 @@ const styles = StyleSheet.create({
     header: {
         rowGap: spacing.sm,
         flexDirection: "column",
-        borderBottomWidth: 3,
+        // borderBottomWidth: 3,
         borderColor: colors.backgroundSecondary,
         alignItems: "flex-start",
         width: "100%",
