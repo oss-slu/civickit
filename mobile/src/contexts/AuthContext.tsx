@@ -4,6 +4,7 @@ import { getToken, saveToken, deleteToken } from '../services/tokenStorage';
 import { User } from '@civickit/shared';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { authApi, queryKeys, setUnauthorizedHandler, orgsApi } from '../api';
+import { LatLng } from 'leaflet';
 
 type Role = "REPORTER" | "ORG_MEMBER" | "ORG_ADMIN" | "ADMIN"
 interface AuthContextType {
