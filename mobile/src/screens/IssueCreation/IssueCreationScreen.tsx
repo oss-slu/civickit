@@ -78,7 +78,11 @@ export default function IssueCreationScreen() {
     }
 
     useEffect(() => {
-        getLocation()
+        const callLocation = async () => {
+            await getLocation()
+        }
+        callLocation
+
     }, []);
 
     useEffect(() => {
@@ -297,8 +301,8 @@ export default function IssueCreationScreen() {
 
     };
 
-    const onLocationAdjustorReset = () => {
-        getLocation()
+    const onLocationAdjustorReset = async () => {
+        await getLocation()
         setIsPopupVisible(true)
     }
 
