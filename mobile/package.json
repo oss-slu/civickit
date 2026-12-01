@@ -26,7 +26,7 @@
     "@react-navigation/stack": "^7.8.2",
     "@tanstack/react-query": "^5.90.17",
     "@types/geojson": "^7946.0.16",
-    "axios": "^1.16.0",
+    "axios": "^1.20.0",
     "date-fns": "^4.1.0",
     "dotenv": "^17.3.1",
     "expo": "58",
@@ -73,7 +73,7 @@
     "@types/react-native-keyboard-spacer": "^0.4.6",
     "react-native-svg-transformer": "^1.5.3",
     "typescript": "~6.0.3",
-    "vitest": "^4.1.10"
+    "vitest": "^4.1.12"
   },
   "private": true
 }
