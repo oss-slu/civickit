@@ -235,9 +235,9 @@ export default function ProfileScreen({ route }: any) {
                                     <Text style={styles.roleText}>Joined {dateJoined.toLocaleDateString()}</Text>
                                 </View>
 
-                                <View style={styles.logoutBox}>
+                                {/* <View style={styles.logoutBox}>
                                     <Button text="Logout" onPress={logout} style={[styles.logoutButton]} />
-                                </View>
+                                </View> */}
                             </View>
 
 
@@ -278,14 +278,44 @@ export default function ProfileScreen({ route }: any) {
                             </View>
 
                             {/* CATEGORY PIE CHART */}
-                            <CategoryPieChart categoryNumbers={claimedCategoryNumbers} />
+                            {/* <CategoryPieChart categoryNumbers={claimedCategoryNumbers} /> */}
+                            {claimedIssuesCount > 0 && (
+                                <CategoryPieChart categoryNumbers={claimedCategoryNumbers} />
+                            )}
                         </View>
 
-                        {/* CLAIMED ISSUES */}
                         <View style={styles.responderActions}>
 
+                            {/* ENDORSEMENTS */}
+                            <WrapperButton style={{
+                                ...styles.button,
+                                flexDirection: "row",
+                                columnGap: spacing.xs,
+                            }}
+                                onPress={() => {
+                                    navigation.navigate("My Endorsements", {
+                                        issues: upvotesQuery.data.issues, endorsementsOption: true,
+                                        dateReportedOption: true, dateUpdatedOption: true, distanceOption: false,
+                                    })
+                                }}
+                            >
+                                <Text style={{ fontSize: styles.button.fontSize, color: styles.button.color }}>
+                                    My Endorsements
+                                </Text>
+
+                                <RightArrowIcon
+                                    color={styles.button.color}
+                                    size={typography.sizeXl}
+                                />
+                            </WrapperButton>
+
+                            {/* CLAIMED ISSUES */}
                             <WrapperButton
-                                style={styles.claimedIssuesButton}
+                                style={{
+                                    ...styles.button,
+                                    flexDirection: "row",
+                                    columnGap: spacing.xs,
+                                }}
                                 onPress={() => {
                                     navigation.navigate("My Claimed Issues", {
                                         issues: claimedIssuesQuery.data?.issues ?? [], endorsementsOption: true,
@@ -293,19 +323,20 @@ export default function ProfileScreen({ route }: any) {
                                     })
                                 }}
                             >
-                                <Text style={styles.claimedIssuesButtonText}>
-                                    Claimed Issues
+                                <Text style={{ fontSize: styles.button.fontSize, color: styles.button.color }}>
+                                    My Claimed Issues
                                 </Text>
 
                                 <RightArrowIcon
-                                    color={colors.textContrast}
+                                    color={styles.button.color}
                                     size={typography.sizeXl}
                                 />
                             </WrapperButton>
 
+                            {/* LOGOUT */}
+                            <Button text="Logout" onPress={logout} style={[styles.logoutButton]} />
+
                         </View>
-
-
 
                     </View>
                 )}
@@ -482,21 +513,5 @@ const styles = StyleSheet.create({
     responderActions: {
         width: "100%",
         rowGap: spacing.sm,
-    },
-
-    claimedIssuesButton: {
-        ...globalStyles.button,
-        backgroundColor: palette.ckGreen,
-        flexDirection: "row",
-        alignItems: "center",
-        justifyContent: "center",
-        columnGap: spacing.sm,
-        paddingVertical: spacing.sm,
-    },
-
-    claimedIssuesButtonText: {
-        fontSize: typography.sizeLg,
-        fontWeight: typography.weightMedium,
-        color: palette.ckLight,
     },
 })
